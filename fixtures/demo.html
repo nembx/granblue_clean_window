@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>清爽窗口 · 离线模拟页面</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #151013; color: #e5e0d4; font-family: -apple-system, "PingFang SC", sans-serif; }
+    #mobage-platform-menu { position: fixed; inset: 0 auto 0 0; width: 80px; padding: 90px 10px 0; background: #242424; text-align: center; }
+    #global-menu { position: fixed; inset: 0 0 0 auto; width: 80px; padding: 90px 10px 0; background: #112429; text-align: center; }
+    nav p { padding: 16px 0; color: #a5dfe9; }
+    #game-container { position: relative; width: 320px; margin: 70px auto 0; background: #211b19; padding: 16px; min-height: 950px; border: 1px solid #9c8262; }
+    h1 { margin: 0 0 25px; font: 23px Georgia, serif; color: #c9aa6e; text-align: center; }
+    .characters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .characters span { height: 90px; display: grid; place-items: center; background: linear-gradient(140deg, #6e5952, #22202c); color: #d1ad73; border: 1px solid #715d45; font: 32px Georgia, serif; }
+    .result { margin: 25px -8px; border: 2px solid #b19f86; border-radius: 12px; padding: 20px 12px; background: #171217; text-align: center; }
+    .result h2 { font-size: 18px; font-weight: 500; }
+    .result p { border-top: 1px solid #594a42; padding: 16px 0; }
+    #game-container button { border: 2px solid #b7dfe5; border-radius: 20px; background: linear-gradient(#c0e8ef, #13708a 45%, #123641); color: #fff; padding: 6px 32px; cursor: pointer; }
+    .demo-note { font-size: 12px; line-height: 1.8; color: #978e83; }
+    #controls { position: fixed; top: 8px; right: 8px; z-index: 2147483646; width: 250px; padding: 14px; border: 1px solid #5b8a9e; border-radius: 10px; background: #132531ee; color: #daf0fb; font-size: 12px; box-shadow: 0 8px 30px #0006; }
+    #controls strong { display: block; margin-bottom: 10px; }
+    #controls label { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    #controls input[type="number"] { width: 70px; }
+    #controls button { margin-top: 12px; padding: 6px 8px; border: 1px solid #6592ac; border-radius: 5px; background: #28475b; color: white; cursor: pointer; }
+    #controls p { color: #91b5c7; font-size: 10px; line-height: 1.6; }
+  </style>
+  <script defer src="../extension/shared.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="../extension/content.js"></script>
+</head>
+<body>
+  <nav id="mobage-platform-menu"><p>礼物</p><p>COIN</p><p>SHOP</p><p>官方</p><p>SkyLeap</p></nav>
+  <div id="game-container"><h1>QUEST RESULT</h1><div class="characters"><span>✦</span><span>♜</span><span>♞</span><span>♝</span><span>♛</span></div><div class="result"><h2>获得经验值</h2><p>Rank POINT　+79110</p><p>EXP　+77143</p><button id="ok">OK</button></div><p class="demo-note">这是模拟的 320 px 游戏页面，用于离线验证侧栏隐藏、等比例缩放和左右留白。点击 OK 可模拟游戏内容更新。</p><div id="next"></div></div>
+  <nav id="global-menu"><p>聊天</p><p>设置</p><p>帮助</p><p>漫画</p></nav>
+  <aside id="controls" data-gbf-clean-ui><strong>离线模拟 · 清爽窗口</strong><label>启用<input id="enabled" type="checkbox" checked></label><label>隐藏侧栏<input id="hideSidebars" type="checkbox" checked></label><label>游戏宽度 px<input id="gameWidth" type="number" value="320" disabled></label><label>左侧留白 px<input id="leftSpace" type="number" value="0" min="0" max="600"></label><label>右侧留白 px<input id="rightSpace" type="number" value="0" min="0" max="600"></label><button id="pick">手动选择侧栏</button><button id="reset">恢复默认</button><p>这里只演示隐藏与留白。窗口调整和真实游戏兼容性需要安装插件验证。</p></aside>
+</body>
+</html>

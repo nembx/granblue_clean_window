@@ -1,0 +1,758 @@
+{
+  "source": "Layout geometry and computed styles from user diagnostic, 2026-11-25. Body text and generated platform class names omitted.",
+  "viewport": {
+    "width": 500,
+    "height": 802,
+    "devicePixelRatio": 2
+  },
+  "settings": {
+    "enabled": false,
+    "hideSidebars": true,
+    "gameWidth": 320,
+    "leftSpace": 0,
+    "rightSpace": 0,
+    "customGameSelector": "#cnt-teamraid-top",
+    "customSidebarSelectors": []
+  },
+  "body": {
+    "tag": "body",
+    "id": "",
+    "rect": {
+      "left": 0,
+      "top": 0,
+      "right": 500,
+      "bottom": 0,
+      "width": 500,
+      "height": 0
+    },
+    "styles": {
+      "display": "block",
+      "position": "static",
+      "left": "auto",
+      "right": "auto",
+      "top": "auto",
+      "bottom": "auto",
+      "width": "500px",
+      "height": "0px",
+      "minWidth": "0px",
+      "maxWidth": "none",
+      "marginLeft": "0px",
+      "marginRight": "0px",
+      "paddingLeft": "0px",
+      "paddingRight": "0px",
+      "transform": "none",
+      "transformOrigin": "250px 0px",
+      "zoom": "1",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "zIndex": "auto",
+      "boxSizing": "content-box"
+    },
+    "classes": [
+      "jssdk"
+    ],
+    "children": [
+      {
+        "tag": "div",
+        "id": "",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 500,
+          "bottom": 802,
+          "width": 500,
+          "height": 802
+        },
+        "styles": {
+          "display": "flex",
+          "position": "absolute",
+          "left": "0px",
+          "right": "0px",
+          "top": "0px",
+          "bottom": "0px",
+          "width": "500px",
+          "height": "802px",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingLeft": "0px",
+          "paddingRight": "0px",
+          "transform": "none",
+          "transformOrigin": "250px 401px",
+          "zoom": "1",
+          "overflow": "visible",
+          "overflowX": "visible",
+          "overflowY": "visible",
+          "zIndex": "auto",
+          "boxSizing": "content-box"
+        },
+        "classes": [],
+        "children": [
+          {
+            "tag": "div",
+            "id": "",
+            "rect": {
+              "left": 0,
+              "top": 0,
+              "right": 64,
+              "bottom": 802,
+              "width": 64,
+              "height": 802
+            },
+            "styles": {
+              "display": "block",
+              "position": "static",
+              "left": "0px",
+              "right": "auto",
+              "top": "0px",
+              "bottom": "auto",
+              "width": "64px",
+              "height": "802px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "marginLeft": "0px",
+              "marginRight": "0px",
+              "paddingLeft": "0px",
+              "paddingRight": "0px",
+              "transform": "none",
+              "transformOrigin": "32px 401px",
+              "zoom": "1",
+              "overflow": "visible",
+              "overflowX": "visible",
+              "overflowY": "visible",
+              "zIndex": "9001",
+              "boxSizing": "content-box"
+            },
+            "classes": [],
+            "children": [
+              {
+                "tag": "nav",
+                "id": "",
+                "rect": {
+                  "left": 0,
+                  "top": 0,
+                  "right": 64,
+                  "bottom": 802,
+                  "width": 64,
+                  "height": 802
+                },
+                "styles": {
+                  "display": "flex",
+                  "position": "relative",
+                  "left": "0px",
+                  "right": "0px",
+                  "top": "0px",
+                  "bottom": "0px",
+                  "width": "64px",
+                  "height": "802px",
+                  "minWidth": "0px",
+                  "maxWidth": "none",
+                  "marginLeft": "0px",
+                  "marginRight": "0px",
+                  "paddingLeft": "0px",
+                  "paddingRight": "0px",
+                  "transform": "none",
+                  "transformOrigin": "32px 401px",
+                  "zoom": "1",
+                  "overflow": "visible",
+                  "overflowX": "visible",
+                  "overflowY": "visible",
+                  "zIndex": "9201",
+                  "boxSizing": "content-box"
+                },
+                "classes": [],
+                "children": []
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "id": "",
+            "rect": {
+              "left": 64,
+              "top": 0,
+              "right": 500,
+              "bottom": 802,
+              "width": 436,
+              "height": 802
+            },
+            "styles": {
+              "display": "block",
+              "position": "relative",
+              "left": "0px",
+              "right": "0px",
+              "top": "0px",
+              "bottom": "0px",
+              "width": "436px",
+              "height": "802px",
+              "minWidth": "auto",
+              "maxWidth": "none",
+              "marginLeft": "0px",
+              "marginRight": "0px",
+              "paddingLeft": "0px",
+              "paddingRight": "0px",
+              "transform": "none",
+              "transformOrigin": "218px 401px",
+              "zoom": "1",
+              "overflow": "hidden auto",
+              "overflowX": "hidden",
+              "overflowY": "auto",
+              "zIndex": "9000",
+              "boxSizing": "content-box"
+            },
+            "classes": [],
+            "children": [
+              {
+                "tag": "div",
+                "id": "mobage-game-container",
+                "rect": {
+                  "left": 64,
+                  "top": 0,
+                  "right": 500,
+                  "bottom": 2353,
+                  "width": 436,
+                  "height": 2353
+                },
+                "styles": {
+                  "display": "block",
+                  "position": "relative",
+                  "left": "0px",
+                  "right": "0px",
+                  "top": "0px",
+                  "bottom": "0px",
+                  "width": "436px",
+                  "height": "2353px",
+                  "minWidth": "0px",
+                  "maxWidth": "none",
+                  "marginLeft": "0px",
+                  "marginRight": "0px",
+                  "paddingLeft": "0px",
+                  "paddingRight": "0px",
+                  "transform": "none",
+                  "transformOrigin": "218px 1176.5px",
+                  "zoom": "1",
+                  "overflow": "visible",
+                  "overflowX": "visible",
+                  "overflowY": "visible",
+                  "zIndex": "auto",
+                  "boxSizing": "content-box"
+                },
+                "classes": [
+                  "mobage-game-container",
+                  "slide-menu"
+                ],
+                "children": [
+                  {
+                    "tag": "div",
+                    "id": "wrapper",
+                    "rect": {
+                      "left": 64,
+                      "top": 0,
+                      "right": 384,
+                      "bottom": 2353,
+                      "width": 320,
+                      "height": 2353
+                    },
+                    "styles": {
+                      "display": "block",
+                      "position": "relative",
+                      "left": "0px",
+                      "right": "0px",
+                      "top": "0px",
+                      "bottom": "0px",
+                      "width": "320px",
+                      "height": "2353px",
+                      "minWidth": "0px",
+                      "maxWidth": "none",
+                      "marginLeft": "0px",
+                      "marginRight": "0px",
+                      "paddingLeft": "0px",
+                      "paddingRight": "0px",
+                      "transform": "none",
+                      "transformOrigin": "160px 1176.5px",
+                      "zoom": "1",
+                      "overflow": "visible",
+                      "overflowX": "visible",
+                      "overflowY": "visible",
+                      "zIndex": "auto",
+                      "boxSizing": "border-box"
+                    },
+                    "classes": [
+                      "wrapper"
+                    ],
+                    "children": [
+                      {
+                        "tag": "header",
+                        "id": "",
+                        "rect": {
+                          "left": 64,
+                          "top": 0,
+                          "right": 384,
+                          "bottom": 46,
+                          "width": 320,
+                          "height": 46
+                        },
+                        "styles": {
+                          "display": "flex",
+                          "position": "absolute",
+                          "left": "0px",
+                          "right": "0px",
+                          "top": "0px",
+                          "bottom": "2307px",
+                          "width": "320px",
+                          "height": "46px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                          "transformOrigin": "160px 23px",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "20000",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [
+                          "cnt-global-header"
+                        ],
+                        "children": []
+                      },
+                      {
+                        "tag": "div",
+                        "id": "",
+                        "rect": {
+                          "left": 64,
+                          "top": 0,
+                          "right": 384,
+                          "bottom": 2213,
+                          "width": 320,
+                          "height": 2213
+                        },
+                        "styles": {
+                          "display": "block",
+                          "position": "static",
+                          "left": "auto",
+                          "right": "auto",
+                          "top": "auto",
+                          "bottom": "auto",
+                          "width": "320px",
+                          "height": "2213px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "none",
+                          "transformOrigin": "160px 1106.5px",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "auto",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [
+                          "contents"
+                        ],
+                        "children": [
+                          {
+                            "tag": "div",
+                            "id": "cnt-teamraid-top",
+                            "rect": {
+                              "left": 64,
+                              "top": 0,
+                              "right": 384,
+                              "bottom": 2213,
+                              "width": 320,
+                              "height": 2213
+                            },
+                            "styles": {
+                              "display": "block",
+                              "position": "static",
+                              "left": "auto",
+                              "right": "auto",
+                              "top": "auto",
+                              "bottom": "auto",
+                              "width": "320px",
+                              "height": "2213px",
+                              "minWidth": "0px",
+                              "maxWidth": "none",
+                              "marginLeft": "0px",
+                              "marginRight": "0px",
+                              "paddingLeft": "0px",
+                              "paddingRight": "0px",
+                              "transform": "none",
+                              "transformOrigin": "160px 1106.5px",
+                              "zoom": "1",
+                              "overflow": "visible",
+                              "overflowX": "visible",
+                              "overflowY": "visible",
+                              "zIndex": "auto",
+                              "boxSizing": "content-box"
+                            },
+                            "classes": [
+                              "cnt-event"
+                            ],
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "div",
+                        "id": "pop-c-a-i",
+                        "rect": {
+                          "left": 64,
+                          "top": 2233,
+                          "right": 384,
+                          "bottom": 2233,
+                          "width": 320,
+                          "height": 0
+                        },
+                        "styles": {
+                          "display": "block",
+                          "position": "static",
+                          "left": "auto",
+                          "right": "auto",
+                          "top": "auto",
+                          "bottom": "auto",
+                          "width": "320px",
+                          "height": "0px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "none",
+                          "transformOrigin": "160px 0px",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "auto",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [],
+                        "children": []
+                      },
+                      {
+                        "tag": "footer",
+                        "id": "",
+                        "rect": {
+                          "left": 64,
+                          "top": 2235,
+                          "right": 384,
+                          "bottom": 2338,
+                          "width": 320,
+                          "height": 103
+                        },
+                        "styles": {
+                          "display": "-webkit-box",
+                          "position": "absolute",
+                          "left": "0px",
+                          "right": "0px",
+                          "top": "2235px",
+                          "bottom": "15px",
+                          "width": "320px",
+                          "height": "103px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                          "transformOrigin": "160px 51.5px",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "20000",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [
+                          "cnt-global-footer"
+                        ],
+                        "children": []
+                      },
+                      {
+                        "tag": "div",
+                        "id": "",
+                        "classes": [
+                          "prt-global-menu"
+                        ],
+                        "rect": {
+                          "left": 64,
+                          "top": 0,
+                          "right": 64,
+                          "bottom": 0,
+                          "width": 0,
+                          "height": 0
+                        },
+                        "styles": {
+                          "position": "relative",
+                          "display": "block",
+                          "width": "auto",
+                          "height": "max-content"
+                        },
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "id": "submenu",
+                    "rect": {
+                      "left": 384,
+                      "top": 0,
+                      "right": 704,
+                      "bottom": 0,
+                      "width": 320,
+                      "height": 0
+                    },
+                    "styles": {
+                      "display": "block",
+                      "position": "fixed",
+                      "left": "64px",
+                      "right": "-204px",
+                      "top": "0px",
+                      "bottom": "802px",
+                      "width": "320px",
+                      "height": "0px",
+                      "minWidth": "0px",
+                      "maxWidth": "none",
+                      "marginLeft": "320px",
+                      "marginRight": "0px",
+                      "paddingLeft": "0px",
+                      "paddingRight": "0px",
+                      "transform": "none",
+                      "transformOrigin": "160px 0px",
+                      "zoom": "1",
+                      "overflow": "visible",
+                      "overflowX": "visible",
+                      "overflowY": "visible",
+                      "zIndex": "auto",
+                      "boxSizing": "content-box"
+                    },
+                    "classes": [],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "id": "cnt-submenu-navi-vertical",
+                        "rect": {
+                          "left": 384,
+                          "top": 0,
+                          "right": 448,
+                          "bottom": 802,
+                          "width": 64,
+                          "height": 802
+                        },
+                        "styles": {
+                          "display": "block",
+                          "position": "fixed",
+                          "left": "384px",
+                          "right": "52px",
+                          "top": "0px",
+                          "bottom": "0px",
+                          "width": "64px",
+                          "height": "802px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "none",
+                          "transformOrigin": "32px 401px",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "auto",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [],
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "div",
+                    "id": "general-chat",
+                    "rect": {
+                      "left": 64,
+                      "top": 2328,
+                      "right": 384,
+                      "bottom": 2328,
+                      "width": 320,
+                      "height": 0
+                    },
+                    "styles": {
+                      "display": "block",
+                      "position": "static",
+                      "left": "auto",
+                      "right": "auto",
+                      "top": "auto",
+                      "bottom": "auto",
+                      "width": "320px",
+                      "height": "0px",
+                      "minWidth": "0px",
+                      "maxWidth": "none",
+                      "marginLeft": "0px",
+                      "marginRight": "0px",
+                      "paddingLeft": "0px",
+                      "paddingRight": "0px",
+                      "transform": "none",
+                      "transformOrigin": "160px 0px",
+                      "zoom": "1",
+                      "overflow": "visible",
+                      "overflowX": "visible",
+                      "overflowY": "visible",
+                      "zIndex": "auto",
+                      "boxSizing": "content-box"
+                    },
+                    "classes": [
+                      "app",
+                      "chrome"
+                    ],
+                    "children": [
+                      {
+                        "tag": "div",
+                        "id": "chat-open",
+                        "rect": {
+                          "left": 344,
+                          "top": 698,
+                          "right": 385,
+                          "bottom": 732,
+                          "width": 41,
+                          "height": 34
+                        },
+                        "styles": {
+                          "display": "block",
+                          "position": "fixed",
+                          "left": "64px",
+                          "right": "115px",
+                          "top": "698px",
+                          "bottom": "70px",
+                          "width": "41px",
+                          "height": "34px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "280px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+                          "transformOrigin": "20.5px 17px",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "30000",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [
+                          "btn-general-chat",
+                          "chat-mask"
+                        ],
+                        "children": []
+                      },
+                      {
+                        "tag": "div",
+                        "id": "chat-body",
+                        "rect": {
+                          "left": 0,
+                          "top": 0,
+                          "right": 0,
+                          "bottom": 0,
+                          "width": 0,
+                          "height": 0
+                        },
+                        "styles": {
+                          "display": "none",
+                          "position": "fixed",
+                          "left": "auto",
+                          "right": "auto",
+                          "top": "0px",
+                          "bottom": "30px",
+                          "width": "320px",
+                          "height": "auto",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "none",
+                          "transformOrigin": "50% 50%",
+                          "zoom": "1",
+                          "overflow": "visible",
+                          "overflowX": "visible",
+                          "overflowY": "visible",
+                          "zIndex": "30000",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [
+                          "chat-mask",
+                          "full"
+                        ],
+                        "children": []
+                      },
+                      {
+                        "tag": "div",
+                        "id": "chat-activenotice",
+                        "rect": {
+                          "left": 0,
+                          "top": 0,
+                          "right": 0,
+                          "bottom": 0,
+                          "width": 0,
+                          "height": 0
+                        },
+                        "styles": {
+                          "display": "none",
+                          "position": "fixed",
+                          "left": "auto",
+                          "right": "auto",
+                          "top": "auto",
+                          "bottom": "0px",
+                          "width": "320px",
+                          "height": "80px",
+                          "minWidth": "0px",
+                          "maxWidth": "none",
+                          "marginLeft": "0px",
+                          "marginRight": "0px",
+                          "paddingLeft": "0px",
+                          "paddingRight": "0px",
+                          "transform": "none",
+                          "transformOrigin": "50% 50%",
+                          "zoom": "1",
+                          "overflow": "hidden",
+                          "overflowX": "hidden",
+                          "overflowY": "hidden",
+                          "zIndex": "30000",
+                          "boxSizing": "content-box"
+                        },
+                        "classes": [
+                          "btn-general-chat"
+                        ],
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
