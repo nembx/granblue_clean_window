@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "碧蓝幻想 · 清爽窗口",
+  "name": "granblue_clean_window",
   "version": "1.3.1",
   "description": "隐藏游戏侧栏，保持游戏大小，在窄窗口中使用本地书签并在同一窗口跳转。",
   "permissions": ["storage", "scripting"],
@@ -14,7 +14,7 @@
     "http://gbf.game.mbga.jp/*"
   ],
   "action": {
-    "default_title": "碧蓝幻想 · 清爽窗口",
+    "default_title": "granblue_clean_window",
     "default_popup": "popup.html"
   },
   "content_scripts": [{
