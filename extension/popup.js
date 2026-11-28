@@ -129,7 +129,7 @@
     currentWindow = await chrome.windows.getCurrent();
     const zoom = await chrome.tabs.getZoom(tabId);
     const width = GBFClean.fitWindow({ nativeWidth: status.nativeWidth,
-      leftSpace: (status.platformInset || 0) + settings.leftSpace, rightSpace: settings.rightSpace, zoom,
+      leftSpace: settings.leftSpace, rightSpace: settings.rightSpace, zoom,
       windowWidth: currentWindow.width, innerWidth: status.innerWidth, scrollbarWidth: status.scrollbarWidth });
     return Math.max(120, Math.min(3840, width));
   }

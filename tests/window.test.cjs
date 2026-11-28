@@ -25,7 +25,7 @@ async function popup(minimumWidth = 120, zoom = 1, windowType = 'normal', permis
       async query() { return [{ id: 42 }]; },
       async getZoom() { return zoom; },
       async sendMessage() { return { gameFound: true, enabled: true, hideSidebars: true,
-        nativeWidth: 320, platformInset: 64, hiddenCount: 2, innerWidth: (win.width - 2) / zoom, scrollbarWidth: 0 }; }
+        nativeWidth: 320, hiddenCount: 2, innerWidth: (win.width - 2) / zoom, scrollbarWidth: 0 }; }
     },
     windows: {
       async getCurrent() { return { ...win }; },
@@ -49,7 +49,7 @@ test('fit button reduces actual window width and preserves window height', async
   const p = await popup();
   await p.click('fitWindow');
   const update = p.calls.find(call => call[0] === 'update');
-  assert.equal(update[2].width, 386);
+  assert.equal(update[2].width, 322);
   assert.equal('height' in update[2], false);
   assert.equal('type' in update[2], false);
   assert.equal(p.calls.some(call => call[0] === 'create'), false);
@@ -98,7 +98,7 @@ test('custom-bar button requests optional access first, then opens the same tab 
   assert.equal(p.calls[0][1].permissions[0], 'bookmarks');
   const message = p.calls.find(call => call[0] === 'runtime')[1];
   assert.equal(message.tabId, 42);
-  assert.equal(message.width, 386);
+  assert.equal(message.width, 322);
   assert.equal(message.type, 'gbf-clean:compact-open');
 });
 

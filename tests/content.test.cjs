@@ -16,6 +16,7 @@ function createPage(initial = {}, capture = null) {
       this.children = []; this.attributes = new Map(); this.parentElement = null;
       this.textContent = ''; this.style = { cssText: '' };
       this.rect = { left: 0, top: 0, width: 320, height: 1000, ...rect };
+      this.clientWidth = this.rect.width;
     }
     get classList() { return this.className.split(' ').filter(Boolean); }
     get offsetWidth() { return this.rect.width; }
@@ -148,21 +149,23 @@ test('auto detection hides external rails but keeps internal game controls', asy
 });
 
 const capture = require('../fixtures/captured-layout.json');
-test('captured page: hiding and showing rails preserves the 64px flex slot', async () => {
+test('captured page: hiding collapses the 64px slot and showing restores the native flex layout', async () => {
   const page = createPage({ ...capture.settings, enabled: true }, capture);
   const status = await page.status();
   const shell = page.body.children[0];
   const slot = shell.children[0];
   const right = page.document.querySelectorAll('#cnt-submenu-navi-vertical')[0];
-  assert.equal(status.platformInset, 64);
+  assert.equal(status.nativeWidth, 320);
   assert.equal(page.effective(shell, 'display'), 'flex', 'keep native horizontal flex layout');
   assert.equal(page.effective(shell, 'position'), 'absolute', 'keep native viewport positioning');
-  assert.equal(page.effective(slot, 'display'), 'block');
-  assert.equal(page.effective(slot, 'width'), '64px');
-  for (const rail of [slot, right]) assert.equal(page.effective(rail, 'visibility'), 'hidden');
+  for (const rail of [slot, right]) assert.equal(page.effective(rail, 'display'), 'none');
   await page.chrome.storage.local.set({ hideSidebars: false });
   assert.equal((await page.status()).hiddenCount, 0);
-  for (const rail of [slot, right]) assert.notEqual(page.effective(rail, 'visibility'), 'hidden');
+  for (const rail of [slot, right]) assert.equal(page.effective(rail, 'display'), 'block');
+  assert.equal(page.effective(slot, 'width'), '64px');
+  const container = page.document.querySelectorAll('#mobage-game-container')[0];
+  assert.equal(page.effective(container, 'width'), '436px');
+  assert.equal(page.effective(container, 'marginLeft'), '0px');
 });
 
 test('captured page: selecting an event page must keep header, dialogs and footer in one 320px game', async () => {
@@ -175,7 +178,7 @@ test('captured page: selecting an event page must keep header, dialogs and foote
   assert.equal(event.hasAttribute('data-gbf-clean-root'), false);
   assert.equal(page.effective(wrapper, 'position'), 'relative', 'keep header/footer containing block');
   assert.equal(page.effective(wrapper, 'width'), '320px', 'do not stretch wrapper to 500px');
-  assert.equal(page.effective(container, 'width'), '436px', 'keep the native outer container width');
+  assert.equal(page.effective(container, 'width'), '320px', 'center the entire game at wrapper width');
   assert.equal(status.hiddenCount, 2);
   const right = page.document.querySelectorAll('#cnt-submenu-navi-vertical')[0];
   assert.ok(right.hasAttribute('data-gbf-clean-hidden'));
@@ -261,7 +264,7 @@ test('upgrade clears old empty margins and obsolete inner selection without chan
   assert.equal(page.zoomCalls.length, 0);
 });
 
-test('captured page: old doubled width is ignored and the game stays native without centering margins', async () => {
+test('captured page: centering preserves native game dimensions and internal margins', async () => {
   const page = createPage({ ...capture.settings, enabled: true, gameWidth: 640 }, capture);
   await page.status();
   assert.equal(page.zoomCalls.length, 0);
@@ -271,7 +274,7 @@ test('captured page: old doubled width is ignored and the game stays native with
   assert.equal(page.effective(wrapper, 'position'), 'relative');
   assert.equal(page.effective(wrapper, 'width'), '320px');
   assert.equal(page.effective(event, 'marginLeft'), '0px');
-  assert.equal(page.effective(page.document.querySelectorAll('#mobage-game-container')[0], 'marginLeft'), '0px');
+  assert.equal(page.effective(wrapper, 'marginLeft'), '0px');
   assert.equal(page.effective(footer, 'top'), '2235px');
   assert.doesNotMatch(page.stylesheet, /zoom:|position: static|display: block/);
   await page.chrome.storage.local.set({ enabled: false });
@@ -291,15 +294,12 @@ test('default spacing preserves page-defined game margins', async () => {
   assert.equal(page.effective(page.game, 'marginRight'), '20px');
 });
 
-test('captured page: chat keeps native positioning unless a left margin is requested', async () => {
+test('captured page: fixed chat follows the measured wrapper without losing its internal offset', async () => {
   const page = createPage({ ...capture.settings, enabled: true }, capture);
   await page.status();
-  const container = page.document.querySelectorAll('#mobage-game-container')[0];
+  const wrapper = page.document.querySelectorAll('#wrapper')[0];
   const chat = page.document.querySelectorAll('#chat-open')[0];
-  assert.doesNotMatch(page.stylesheet, /chat-mask/);
-  assert.equal(page.effective(chat, 'left'), '64px');
-  await page.chrome.storage.local.set({ leftSpace: 26 });
-  container.rect.left = 90;
+  wrapper.rect.left = 90;
   await page.status();
   assert.equal(page.effective(chat, 'left'), '90px');
   assert.equal(page.effective(chat, 'marginLeft'), '280px');

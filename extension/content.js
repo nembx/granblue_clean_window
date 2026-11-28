@@ -111,33 +111,51 @@
     const rails = settings.hideSidebars ? findRails(game) : [];
     for (const rail of rails) mark(rail, HIDDEN);
     hiddenCount = rails.length;
-    let css = rails.length ? `[${HIDDEN}], [${HIDDEN}] * { visibility: hidden !important; }` : "";
+    const wrapper = game?.id === "mobage-game-container" ? game.querySelectorAll("#wrapper")[0] : null;
+    const centered = wrapper && settings.hideSidebars;
+    let css = centered ? `[${HIDDEN}] { display: none !important; }` :
+      rails.length ? `[${HIDDEN}], [${HIDDEN}] * { visibility: hidden !important; }` : "";
     if (game) {
-      const wrapper = game.id === "mobage-game-container" ? game.querySelectorAll("#wrapper")[0] : null;
       nativeWidth = wrapper?.offsetWidth || game.offsetWidth || game.getBoundingClientRect().width || 320;
       mark(game, ROOT);
+      const layoutWidth = nativeWidth + settings.leftSpace + settings.rightSpace;
       const viewport = game.parentElement;
-      if (viewport !== document.body && viewport.clientWidth < nativeWidth + settings.leftSpace + settings.rightSpace) {
-        mark(viewport, VIEWPORT);
-        css += `\n[${VIEWPORT}] { overflow-x: auto !important; }`;
+      if (centered) {
+        if (viewport !== document.body) {
+          mark(viewport, VIEWPORT);
+          css += `\n[${VIEWPORT}] { flex: 1 1 0% !important; min-width: 0 !important; }`;
+        }
+        css += `\n[${ROOT}] { width: ${nativeWidth}px !important;
+          margin-left: calc(${settings.leftSpace}px + max(0px, (100% - ${layoutWidth}px) / 2)) !important;
+          margin-right: ${settings.rightSpace}px !important; }`;
+      } else {
+        if (settings.leftSpace) css += `\n[${ROOT}] { margin-left: ${settings.leftSpace}px !important; }`;
+        if (settings.rightSpace) css += `\n[${ROOT}] { margin-right: ${settings.rightSpace}px !important; }`;
       }
-      if (settings.leftSpace) css += `\n[${ROOT}] { margin-left: ${settings.leftSpace}px !important; }`;
-      if (settings.rightSpace) css += `\n[${ROOT}] { margin-right: ${settings.rightSpace}px !important; }`;
-    }
-    if (style.textContent !== css) style.textContent = css;
-    if (game?.id === "mobage-game-container" && settings.leftSpace) {
-      const left = game.getBoundingClientRect().left;
-      style.textContent += `\n[${ROOT}] #general-chat .chat-mask { left: ${left}px !important; }`;
-    }
+      style.textContent = css;
+      if (viewport !== document.body && viewport.clientWidth < layoutWidth) {
+        mark(viewport, VIEWPORT);
+        style.textContent += `\n[${VIEWPORT}] { overflow-x: auto !important; }`;
+      }
+      if (game.id === "mobage-game-container" && (centered || settings.leftSpace)) {
+        const left = (wrapper || game).getBoundingClientRect().left;
+        style.textContent += `\n[${ROOT}] #general-chat .chat-mask { left: ${left}px !important; }`;
+      }
+    } else style.textContent = css;
   }
   function schedule() {
     if (!timer && !picker) timer = setTimeout(apply, 150);
   }
   function status() {
+    const viewport = game?.parentElement;
+    let scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    if (viewport?.hasAttribute(VIEWPORT)) {
+      const computed = window.getComputedStyle(viewport);
+      const borders = (parseFloat(computed.borderLeftWidth) || 0) + (parseFloat(computed.borderRightWidth) || 0);
+      scrollbarWidth += Math.max(0, viewport.offsetWidth - viewport.clientWidth - borders);
+    }
     return { enabled: settings.enabled, hideSidebars: settings.hideSidebars,
-      gameFound: Boolean(game), hiddenCount, nativeWidth,
-      platformInset: game?.id === "mobage-game-container" ? Math.max(0, game.parentElement.getBoundingClientRect().left) : 0,
-      innerWidth: window.innerWidth, scrollbarWidth: Math.max(0, window.innerWidth - document.documentElement.clientWidth) };
+      gameFound: Boolean(game), hiddenCount, nativeWidth, innerWidth: window.innerWidth, scrollbarWidth };
   }
   function layoutSnapshot() {
     const properties = ["display", "position", "left", "right", "top", "bottom", "width", "height",
@@ -185,7 +203,7 @@
     restore();
     await chrome.storage.local.set({ enabled: false });
     game = findGame();
-    return { format: "gbf-clean-layout-v1", extensionVersion: "1.3.1", hostname: window.location.hostname,
+    return { format: "gbf-clean-layout-v1", extensionVersion: "1.3.2", hostname: window.location.hostname,
       settings: { ...settings }, previousLayout: before, nativeLayout: layoutSnapshot() };
   }
   function selectorFor(element) {
